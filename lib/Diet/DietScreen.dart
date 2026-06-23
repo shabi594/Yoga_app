@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'ApiModel.dart';
 import 'DayDatailScreen.dart';
 import 'DietModel.dart';
-
-void main() => runApp(DietApp());
+import '../theme/app_theme.dart';
 
 class DietApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.darkTheme,
       home: DietScreen(),
     );
   }
@@ -61,93 +62,140 @@ class _DietScreenState extends State<DietScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Diet Plan Generator')),
+      backgroundColor: AppColors.background,
+      appBar: AppBar(title: const Text('Diet Plan Generator')),
       body: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: isLoading
-            ? Center(child: CircularProgressIndicator())
+            ? const Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(color: AppColors.primary),
+              SizedBox(height: 16),
+              Text(
+                "Crafting your 30-day plan...",
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+            ],
+          ),
+        )
             : ListView(
           children: [
-            Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  TextFormField(
-                    decoration: InputDecoration(
-                      labelText: 'Weight (kg)',
-                      border: OutlineInputBorder(),
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: appCardDecoration(),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    Row(
+                      children: const [
+                        Icon(Icons.restaurant_menu, color: AppColors.primary),
+                        SizedBox(width: 8),
+                        Text(
+                          "Tell us about yourself",
+                          style: TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                      ],
                     ),
-                    keyboardType: TextInputType.number,
-                    validator: (val) =>
-                    val!.isEmpty ? 'Enter weight' : null,
-                    onSaved: (val) => weight = double.parse(val!),
-                  ),
-                  SizedBox(height: 10),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      labelText: 'Target Weight (kg)',
-                      border: OutlineInputBorder(),
+                    const SizedBox(height: 18),
+                    TextFormField(
+                      style: const TextStyle(color: AppColors.textPrimary),
+                      decoration: const InputDecoration(
+                        labelText: 'Weight (kg)',
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (val) =>
+                      val!.isEmpty ? 'Enter weight' : null,
+                      onSaved: (val) => weight = double.parse(val!),
                     ),
-                    keyboardType: TextInputType.number,
-                    validator: (val) =>
-                    val!.isEmpty ? 'Enter target weight' : null,
-                    onSaved: (val) => targetWeight = double.parse(val!),
-                  ),
-                  SizedBox(height: 10),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      labelText: 'Height (feet)',
-                      border: OutlineInputBorder(),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      style: const TextStyle(color: AppColors.textPrimary),
+                      decoration: const InputDecoration(
+                        labelText: 'Target Weight (kg)',
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (val) =>
+                      val!.isEmpty ? 'Enter target weight' : null,
+                      onSaved: (val) => targetWeight = double.parse(val!),
                     ),
-                    keyboardType: TextInputType.number,
-                    validator: (val) =>
-                    val!.isEmpty ? 'Enter height' : null,
-                    onSaved: (val) => heightFeet = int.parse(val!),
-                  ),
-                  SizedBox(height: 10),
-                  TextFormField(
-                    decoration: InputDecoration(
-                      labelText: 'Age',
-                      border: OutlineInputBorder(),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      style: const TextStyle(color: AppColors.textPrimary),
+                      decoration: const InputDecoration(
+                        labelText: 'Height (feet)',
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (val) =>
+                      val!.isEmpty ? 'Enter height' : null,
+                      onSaved: (val) => heightFeet = int.parse(val!),
                     ),
-                    keyboardType: TextInputType.number,
-                    validator: (val) => val!.isEmpty ? 'Enter age' : null,
-                    onSaved: (val) => age = int.parse(val!),
-                  ),
-                  SizedBox(height: 10),
-                  DropdownButtonFormField<String>(
-                    value: gender,
-                    items: ['male', 'female'].map((g) {
-                      return DropdownMenuItem(
-                        value: g,
-                        child: Text(g),
-                      );
-                    }).toList(),
-                    onChanged: (val) =>
-                        setState(() => gender = val!),
-                    decoration: InputDecoration(
-                      labelText: 'Gender',
-                      border: OutlineInputBorder(),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      style: const TextStyle(color: AppColors.textPrimary),
+                      decoration: const InputDecoration(
+                        labelText: 'Age',
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (val) => val!.isEmpty ? 'Enter age' : null,
+                      onSaved: (val) => age = int.parse(val!),
                     ),
-                  ),
-                  SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: generateDietPlan,
-                    child: Text('Generate Diet Plan'),
-                  ),
-                ],
+                    const SizedBox(height: 14),
+                    DropdownButtonFormField<String>(
+                      value: gender,
+                      dropdownColor: AppColors.surfaceLight,
+                      style: const TextStyle(color: AppColors.textPrimary),
+                      items: ['male', 'female'].map((g) {
+                        return DropdownMenuItem(
+                          value: g,
+                          child: Text(g),
+                        );
+                      }).toList(),
+                      onChanged: (val) => setState(() => gender = val!),
+                      decoration: const InputDecoration(
+                        labelText: 'Gender',
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: generateDietPlan,
+                        child: const Text('Generate Diet Plan'),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            SizedBox(height: 20),
-            if (dietPlansByDay.isNotEmpty)
+            const SizedBox(height: 24),
+            if (dietPlansByDay.isNotEmpty) ...[
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4),
+                child: Text(
+                  "Your 30-Day Plan",
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               GridView.builder(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 itemCount: dietPlansByDay.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
                   childAspectRatio: 1,
                 ),
                 itemBuilder: (context, index) {
@@ -163,21 +211,29 @@ class _DietScreenState extends State<DietScreen> {
                         ),
                       );
                     },
-                    child: Card(
-                      color: Colors.blue[50],
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                    child: Container(
+                      decoration: appCardDecoration(radius: 14),
                       child: Center(
-                        child: Text(
-                          'Day ${index + 1}',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.calendar_today, color: AppColors.primary, size: 18),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Day ${index + 1}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   );
                 },
               ),
+            ],
           ],
         ),
       ),

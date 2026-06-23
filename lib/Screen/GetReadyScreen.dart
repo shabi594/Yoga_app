@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'ExerciseScreen.dart';
+import '../theme/app_theme.dart';
 
 class GetReadyScreen extends StatefulWidget {
   final Map<String, dynamic> exercise;
@@ -21,7 +22,7 @@ class _GetReadyScreenState extends State<GetReadyScreen> {
   }
 
   void startCountdown() {
-    Timer.periodic(Duration(seconds: 1), (timer) {
+    Timer.periodic(const Duration(seconds: 1), (timer) {
       if (seconds == 0) {
         timer.cancel();
         Navigator.pushReplacement(
@@ -41,9 +42,10 @@ class _GetReadyScreenState extends State<GetReadyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Padding(
-          padding: const EdgeInsets.only(left: 10),
+        title: const Padding(
+          padding: EdgeInsets.only(left: 10),
           child: Text(
             "Yoga App",
             style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
@@ -51,52 +53,84 @@ class _GetReadyScreenState extends State<GetReadyScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.favorite_border),
+            icon: const Icon(Icons.favorite_border, color: AppColors.primary),
             onPressed: () {},
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           children: [
-            SizedBox(height: 30),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(15),
-              child: Image.asset(
-                'images/Yogareadypic.jfif',
-                height: 300,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
+            const SizedBox(height: 24),
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: Image.asset(
+                    'images/Yogareadypic.jfif',
+                    height: 280,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      gradient: AppColors.cardOverlay,
+                    ),
+                  ),
+                ),
+              ],
             ),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
+                  const Text(
                     'Get Ready...',
                     style: TextStyle(
-                      fontSize: 30,
+                      fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: AppColors.textPrimary,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  Text(
-                    '$seconds',
-                    style: TextStyle(
-                      fontSize: 60,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.deepPurple,
+                  const SizedBox(height: 20),
+                  Container(
+                    width: 110,
+                    height: 110,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.surface,
+                      border: Border.all(color: AppColors.primary, width: 3),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withOpacity(0.35),
+                          blurRadius: 24,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      '$seconds',
+                      style: const TextStyle(
+                        fontSize: 48,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
-                  SizedBox(height: 30),
-                  Text(
+                  const SizedBox(height: 30),
+                  const Text(
                     "This will just take a moment.\nGet ready to transform your yoga journey.",
                     style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.grey,
+                      fontSize: 16,
+                      color: AppColors.textSecondary,
+                      height: 1.4,
                     ),
                     textAlign: TextAlign.center,
                   ),

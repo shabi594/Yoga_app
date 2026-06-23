@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../Screen/GetReadyScreen.dart';
+import '../theme/app_theme.dart';
 
 class IntermediateExercise extends StatefulWidget {
   const IntermediateExercise({super.key});
@@ -124,64 +125,102 @@ class _IntermediateExerciseState extends State<IntermediateExercise> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text("Intermediate Exercise"),
+        title: const Text("Intermediate Exercise"),
         actions: [
           IconButton(
-            icon: Icon(Icons.favorite_border),
+            icon: const Icon(Icons.favorite_border, color: AppColors.primary),
             onPressed: () {},
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: 20),
+            const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(15),
-                child: Image.asset(
-                  'images/pic.jfif',
-                  height: 200,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
+              child: Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: Image.asset(
+                      'images/pic.jfif',
+                      height: 190,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18),
+                        gradient: AppColors.cardOverlay,
+                      ),
+                    ),
+                  ),
+                  const Positioned(
+                    left: 18,
+                    bottom: 16,
+                    child: Text(
+                      "Level up your balance and flow",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             ListView.builder(
               shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               itemCount: exercises.length,
               itemBuilder: (context, index) {
                 final exercise = exercises[index];
-                return Card(
-                  margin: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  elevation: 3,
+                return Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  decoration: appCardDecoration(),
                   child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     leading: ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(12),
                       child: Image.asset(
                         exercise['image'],
-                        height: 50,
-                        width: 50,
+                        height: 54,
+                        width: 54,
                         fit: BoxFit.cover,
                       ),
                     ),
                     title: Text(
                       exercise['name'],
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
                     ),
-                    subtitle: Text(
-                      exercise['description'],
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        exercise['description'],
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                      ),
                     ),
-                    trailing: Icon(Icons.arrow_forward_ios, size: 16),
+                    trailing: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withOpacity(0.12),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.primary),
+                    ),
                     onTap: () {
                       Navigator.push(
                         context,
@@ -194,6 +233,7 @@ class _IntermediateExerciseState extends State<IntermediateExercise> {
                 );
               },
             ),
+            const SizedBox(height: 20),
           ],
         ),
       ),

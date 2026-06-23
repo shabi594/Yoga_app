@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 class ExerciseScreen extends StatefulWidget {
   final Map<String, dynamic> exercise;
@@ -12,6 +13,7 @@ class ExerciseScreen extends StatefulWidget {
 
 class _ExerciseScreenState extends State<ExerciseScreen> {
   late int remainingTime;
+  late int totalDuration;
   Timer? timer;
   bool isPaused = false;
 
@@ -19,11 +21,12 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
   void initState() {
     super.initState();
     remainingTime = widget.exercise['duration'];
+    totalDuration = widget.exercise['duration'] == 0 ? 1 : widget.exercise['duration'];
     startTimer();
   }
 
   void startTimer() {
-    timer = Timer.periodic(Duration(seconds: 1), (timer) {
+    timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!isPaused) {
         if (remainingTime == 0) {
           timer.cancel();
@@ -51,63 +54,96 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final progress = remainingTime / totalDuration;
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-            widget.exercise['name'],
-            style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-          ),
+          widget.exercise['name'],
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+        ),
       ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(
-              widget.exercise['image'],
-              height: 300,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            ),
-            SizedBox(height: 20),
-            Text(
-              '${remainingTime}s',
-              style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text(
-                widget.exercise['description'],
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20),
+              child: Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Image.asset(
+                      widget.exercise['image'],
+                      height: 280,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        gradient: AppColors.cardOverlay,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 28),
+            SizedBox(
+              width: 150,
+              height: 150,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox(
+                    width: 150,
+                    height: 150,
+                    child: CircularProgressIndicator(
+                      value: progress.clamp(0, 1).toDouble(),
+                      strokeWidth: 8,
+                      backgroundColor: AppColors.border,
+                      valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                    ),
+                  ),
+                  Text(
+                    '${remainingTime}s',
+                    style: const TextStyle(
+                      fontSize: 36,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: appCardDecoration(),
+                child: Text(
+                  widget.exercise['description'],
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 16, color: AppColors.textSecondary, height: 1.4),
+                ),
+              ),
+            ),
+            const SizedBox(height: 30),
             ElevatedButton.icon(
               icon: Icon(
                 isPaused ? Icons.play_arrow : Icons.pause,
-                size: 28,
-                color: Colors.white,
+                size: 26,
+                color: Colors.black,
               ),
-              label: Text(
-                isPaused ? 'Resume' : 'Pause',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
+              label: Text(isPaused ? 'Resume' : 'Pause'),
               onPressed: togglePause,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.deepPurple,
-                elevation: 5,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
-              ),
-            )
+            ),
+            const SizedBox(height: 30),
           ],
         ),
       ),
